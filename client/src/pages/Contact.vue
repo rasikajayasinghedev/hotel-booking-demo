@@ -66,9 +66,9 @@ import api from '../api'
 const route = useRoute()
 const router = useRouter()
 
-// Pull price directly from query
-const qs = computed(()=>({ 
-  roomId: +route.query.roomId, 
+// Keep roomId as string, not number
+const qs = computed(() => ({ 
+  roomId: route.query.roomId, 
   checkIn: route.query.checkIn, 
   checkOut: route.query.checkOut,
   roomName: route.query.roomName,
@@ -76,24 +76,50 @@ const qs = computed(()=>({
   roomPrice: parseFloat(route.query.roomPrice || 0)
 }))
 
-console.log(qs.roomImage)
-
 const fullName = ref('')
 const email = ref('')
 const phone = ref('')
 const specialRequests = ref('')
 const error = ref('')
 
-const tax = computed(()=> (qs.value.roomPrice * 0.09).toFixed(2))
-const total = computed(()=> (qs.value.roomPrice + parseFloat(tax.value)).toFixed(2))
+const tax = computed(() => (qs.value.roomPrice * 0.09).toFixed(2))
+const total = computed(() => (qs.value.roomPrice + parseFloat(tax.value)).toFixed(2))
 
-async function confirm(){
-  if(!fullName.value || !email.value || !phone.value){
+async function confirm() {
+  if (!fullName.value || !email.value || !phone.value) {
     error.value = "Please fill all required fields."
     return
   }
-  const payload = { ...qs.value, fullName: fullName.value, email: email.value, phone: phone.value, specialRequests: specialRequests.value }
-  const {data} = await api.post('/bookings', payload)
-  router.push({ name:'confirm', query: { id: data.booking.id, ...qs.value } })
+
+  const payload = { 
+    roomId: qs.value.roomId,
+    checkIn: qs.value.checkIn, 
+    checkOut: qs.value.checkOut,
+    fullName: fullName.value, 
+    email: email.value, 
+    phone: phone.value, 
+    specialRequests: specialRequests.value 
+  }
+
+  try {
+    const { data } = await api.post('/bookings', payload)
+    router.push({ 
+  name: 'confirm', 
+  query: { 
+    id: data.booking._id,
+    checkIn: qs.value.checkIn,
+    checkOut: qs.value.checkOut,
+    roomName: qs.value.roomName,
+    roomImage: qs.value.roomImage,
+    roomPrice: qs.value.roomPrice,
+    fullName: fullName.value,
+    email: email.value,
+    phone: phone.value,
+    specialRequests: specialRequests.value
+  } 
+})
+  } catch (err) {
+    error.value = err.response?.data?.error || "Booking failed"
+  }
 }
 </script>

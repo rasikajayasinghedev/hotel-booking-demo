@@ -18,7 +18,7 @@
           <article
             class="room-row"
             v-for="room in rooms"
-            :key="room.id"
+            :key="room._id"
           >
             <img :src="room.image" alt="" class="room-image" />
             <div class="room-info">
@@ -59,14 +59,14 @@ async function fetchRooms(){
 onMounted(fetchRooms)
 
 function goContact(room){
-    const queryData = {
+  const queryData = {
     ...qs.value,
-    roomId: room.id,
+    roomId: room._id,
     roomName: room.name,
     roomImage: room.image,
     roomPrice: room.pricePerNight
   }
-  console.log(queryData)
+
   if(!auth.isAuthenticated){
     router.push({ 
       name:'login', 

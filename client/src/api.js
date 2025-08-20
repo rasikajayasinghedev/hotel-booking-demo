@@ -2,7 +2,7 @@ import axios from 'axios'
 import { auth } from './main'
 
 const api = axios.create({
-  baseURL: 'https://hotel-demo-server.vercel.app/api'
+  baseURL: 'http://localhost:4000/api'
 })
 
 api.interceptors.request.use(config => {

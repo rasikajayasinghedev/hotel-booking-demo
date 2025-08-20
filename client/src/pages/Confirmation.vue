@@ -10,6 +10,11 @@ const roomImage = route.query.roomImage
 const roomPrice = parseFloat(route.query.roomPrice || 0)
 const tax = (roomPrice * 0.09).toFixed(2)
 const total = (roomPrice + parseFloat(tax)).toFixed(2)
+
+const fullName = route.query.fullName
+const email = route.query.email
+const phone = route.query.phone
+const specialRequests = route.query.specialRequests
 </script>
 
 <template>
@@ -25,7 +30,14 @@ const total = (roomPrice + parseFloat(tax)).toFixed(2)
       <div class="left card">
         <h2>Booking Confirmed 🎉</h2>
         <p>Your confirmation ID is <b>#{{id}}</b>.</p>
+
+        <h3>Guest Details</h3>
+        <p><b>Name:</b> {{fullName}}</p>
+        <p><b>Email:</b> {{email}}</p>
+        <p><b>Phone:</b> {{phone}}</p>
+        <p v-if="specialRequests"><b>Special Requests:</b> {{specialRequests}}</p>
       </div>
+
       <div class="right">
         <div class="summary-card">
           <img :src="roomImage" alt="" class="summary-image" />
@@ -33,7 +45,7 @@ const total = (roomPrice + parseFloat(tax)).toFixed(2)
           <p>{{checkIn}} → {{checkOut}}</p>
           <hr>
           <p>Room: ${{roomPrice.toFixed(2)}}</p>
-          <p>Tax (9%): S${{tax}}</p>
+          <p>Tax (9%): ${{tax}}</p>
           <hr>
           <p><strong>Total: ${{total}}</strong></p>
         </div>
